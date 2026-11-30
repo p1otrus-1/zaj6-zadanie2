@@ -118,6 +118,9 @@ class Manager:
         return any([bill for bill in self.bills if bill.apartment == apartment_key and bill.settlement_year == year and bill.settlement_month == month])
 
     def validate_transfer(self, transfer: Transfer) -> tuple[bool, str]:
+                """
+                Validate transfer amount, month, tenant existence, and agreement dates.
+                """
         if transfer.amount_pln < 0:
             return (False, "Negative amount")
         if transfer.settlement_month is None or transfer.settlement_month < 1 or transfer.settlement_month > 12:
